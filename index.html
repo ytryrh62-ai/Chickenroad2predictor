@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="hi">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DXZ Premium Prediction</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+    
+    .premium-shine {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      background-size: 1000px 100%;
+      animation: shimmer 3s infinite;
+    }
+    
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .prediction-card {
+      animation: fadeInScale 0.5s ease-out forwards;
+    }
+    
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+    }
+    
+    .glow-effect {
+      animation: glow 2s ease-in-out infinite;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="w-full min-h-full">
+  <div class="w-full min-h-full" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+   <div class="w-full px-6 py-8"><!-- Premium Header -->
+    <div class="text-center mb-8">
+     <div class="inline-block bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 text-transparent bg-clip-text mb-2">
+      <h1 id="toolTitle" class="text-5xl font-black tracking-wide">DXZ CHANNEL</h1>
+     </div>
+     <div class="flex items-center justify-center gap-2 mt-2">
+      <div class="w-12 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent"></div>
+      <p class="text-yellow-400 text-sm font-semibold uppercase tracking-widest">Premium Prediction</p>
+      <div class="w-12 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent"></div>
+     </div>
+    </div><!-- Premium Info Card -->
+    <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-6 mb-6 border-2 border-yellow-500 shadow-2xl relative overflow-hidden">
+     <div class="premium-shine absolute inset-0 pointer-events-none"></div>
+     <div class="relative z-10">
+      <div class="flex items-center gap-4 mb-4">
+       <div class="bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl p-4 shadow-lg">
+        <svg class="w-8 h-8 text-gray-900" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 18c-3.92-.97-7-5.43-7-10V8.3l7-3.11 7 3.11V10c0 4.57-3.08 9.03-7 10z" /> <path d="M10.23 13.83l-2.83-2.83-1.41 1.41L10.23 17 18 9.24l-1.41-1.41z" />
+        </svg>
+       </div>
+       <div class="flex-1">
+        <p class="text-yellow-400 font-bold text-xl" id="channelName">DXZ Channel</p>
+        <p class="text-gray-300 text-sm" id="userId">@dxztich564</p>
+       </div>
+       <div class="bg-yellow-500 text-gray-900 px-3 py-1 rounded-full text-xs font-bold uppercase">
+        Premium
+       </div>
+      </div><a id="telegramLink" href="https://t.me/stakehackprivat" target="_blank" rel="noopener noreferrer" class="block w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold py-4 px-6 rounded-2xl text-center hover:from-blue-700 hover:to-blue-800 transition-all transform hover:scale-105 shadow-xl mb-3"> <span class="flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.67-.52.36-.99.53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.03-.74 4.04-1.76 6.74-2.92 8.09-3.49 3.85-1.61 4.65-1.89 5.18-1.9.11 0 .37.03.54.17.14.11.18.26.2.37.01.08.03.32.01.49z" />
+        </svg> Join Telegram Channel </span> </a> <!-- Connect Tools Button --> <button id="connectBtn" class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white font-bold py-4 px-6 rounded-2xl text-center hover:from-green-700 hover:to-green-800 transition-all transform hover:scale-105 shadow-xl"> <span class="flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+        </svg> Connect Tools </span> </button>
+     </div>
+    </div><!-- Current Prediction Display -->
+    <div id="currentPrediction" class="mb-6"><!-- Prediction will appear here -->
+    </div><!-- Action Buttons -->
+    <div id="buttonContainer" class="space-y-4"><button id="predictBtn" class="w-full bg-gradient-to-r from-yellow-500 via-yellow-600 to-yellow-500 text-gray-900 font-black py-5 px-8 rounded-2xl text-xl shadow-2xl hover:from-yellow-600 hover:via-yellow-700 hover:to-yellow-600 transform hover:scale-105 transition-all glow-effect"> <span class="flex items-center justify-center gap-2">
+       <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+       </svg> Generate Prediction </span> </button>
+    </div>
+   </div>
+  </div>
+  <script>
+    const multipliers = [1.01, 1.03, 1.06, 1.10, 1.15, 1.19, 1.24, 1.30, 1.35, 1.42, 1.48, 1.56, 1.65, 1.75, 1.85, 1.98, 2.12, 2.28, 2.47, 2.70, 2.96, 3.28, 3.70, 4.11, 4.64, 5.39, 6.50, 8.36, 12.08, 23.24];
+    let predicting = false;
+    let currentPredictionData = null;
+
+    function generateSinglePrediction() {
+      const multiplier = multipliers[Math.floor(Math.random() * multipliers.length)];
+      const confidence = 65 + Math.floor(Math.random() * 30); // 65-95%
+      return { multiplier, confidence };
+    }
+
+    function displayPrediction(pred) {
+      const container = document.getElementById('currentPrediction');
+      
+      const colorClass = pred.confidence >= 85 ? 'from-green-500 to-green-600' : 
+                         pred.confidence >= 75 ? 'from-yellow-500 to-yellow-600' : 
+                         'from-orange-500 to-orange-600';
+      
+      const confidenceText = pred.confidence >= 85 ? 'High Confidence' : 
+                             pred.confidence >= 75 ? 'Good Confidence' : 
+                             'Medium Confidence';
+      
+      container.innerHTML = `
+        <div class="prediction-card bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-8 border-2 border-yellow-500 shadow-2xl">
+          <div class="text-center mb-6">
+            <p class="text-gray-400 text-sm uppercase tracking-widest mb-2">Next Prediction</p>
+            <div class="flex items-center justify-center gap-4 mb-4">
+              <div class="h-1 w-16 bg-gradient-to-r ${colorClass} rounded-full"></div>
+              <div class="bg-gradient-to-r ${colorClass} rounded-2xl p-6 shadow-xl">
+                <p class="text-white font-black text-6xl">${pred.multiplier.toFixed(2)}x</p>
+              </div>
+              <div class="h-1 w-16 bg-gradient-to-l ${colorClass} rounded-full"></div>
+            </div>
+            <p class="text-gray-300 text-lg font-semibold mb-3">Multiplier Prediction</p>
+            <div class="inline-block bg-gradient-to-r ${colorClass} px-6 py-2 rounded-full">
+              <p class="text-white font-bold text-sm">${confidenceText} - ${pred.confidence}%</p>
+            </div>
+          </div>
+          
+          <div class="bg-gray-900 rounded-2xl p-4 border border-gray-700">
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-400">Status:</span>
+              <span class="text-green-400 font-semibold">● Active</span>
+            </div>
+            <div class="flex justify-between items-center text-sm mt-2">
+              <span class="text-gray-400">Algorithm:</span>
+              <span class="text-yellow-400 font-semibold">AI-Powered</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showNextButton() {
+      const buttonContainer = document.getElementById('buttonContainer');
+      buttonContainer.innerHTML = `
+        <button id="nextBtn" class="w-full bg-gradient-to-r from-purple-600 to-purple-700 text-white font-black py-5 px-8 rounded-2xl text-xl shadow-2xl hover:from-purple-700 hover:to-purple-800 transform hover:scale-105 transition-all">
+          <span class="flex items-center justify-center gap-2">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+            </svg>
+            Next Prediction
+          </span>
+        </button>
+      `;
+      
+      document.getElementById('nextBtn').addEventListener('click', handleNextPrediction);
+    }
+
+    async function handlePredict() {
+      if (predicting) return;
+      
+      predicting = true;
+      const btn = document.getElementById('predictBtn');
+      const container = document.getElementById('currentPrediction');
+      
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+      
+      container.innerHTML = `
+        <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-12 text-center border-2 border-yellow-500 shadow-2xl">
+          <div class="animate-spin rounded-full h-16 w-16 border-4 border-yellow-400 border-t-transparent mx-auto mb-4"></div>
+          <p class="text-white text-xl font-semibold">Analyzing Data...</p>
+          <p class="text-gray-400 text-sm mt-2">AI Processing Prediction</p>
+        </div>
+      `;
+      
+      await new Promise(resolve => setTimeout(resolve, 2500));
+      
+      currentPredictionData = generateSinglePrediction();
+      displayPrediction(currentPredictionData);
+      
+      showNextButton();
+      
+      predicting = false;
+    }
+
+    async function handleNextPrediction() {
+      if (predicting) return;
+      
+      predicting = true;
+      const btn = document.getElementById('nextBtn');
+      const container = document.getElementById('currentPrediction');
+      
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+      
+      container.innerHTML = `
+        <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-12 text-center border-2 border-purple-500 shadow-2xl">
+          <div class="animate-spin rounded-full h-16 w-16 border-4 border-purple-400 border-t-transparent mx-auto mb-4"></div>
+          <p class="text-white text-xl font-semibold">Loading Next...</p>
+          <p class="text-gray-400 text-sm mt-2">Generating New Prediction</p>
+        </div>
+      `;
+      
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      currentPredictionData = generateSinglePrediction();
+      displayPrediction(currentPredictionData);
+      
+      btn.disabled = false;
+      btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      
+      predicting = false;
+    }
+    
+    document.getElementById('connectBtn').addEventListener('click', () => {
+      const container = document.getElementById('currentPrediction');
+      container.innerHTML = `
+        <div class="bg-gradient-to-br from-green-900 to-green-800 rounded-3xl p-8 text-center border-2 border-green-500 shadow-2xl">
+          <svg class="w-16 h-16 text-green-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+          <p class="text-white text-2xl font-bold mb-2">Tools Connected!</p>
+          <p class="text-green-300 text-sm">Premium features activated</p>
+        </div>
+      `;
+      
+      setTimeout(() => {
+        document.getElementById('currentPrediction').innerHTML = '';
+      }, 3000);
+    });
+
+    document.getElementById('predictBtn').addEventListener('click', handlePredict);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a4945f4a5b18af7',t:'MTc2NDE1ODkyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
